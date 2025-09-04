@@ -1,0 +1,562 @@
+/* ===================== Base Reset ===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body, html { background: #f0f2f5; }
+
+/* ===================== Containers ===================== */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+body > *:not(.side-menu) {
+  max-width: 900px; /* constrain homepage width */
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ===================== Logo Section ===================== */
+.logo-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.logo-section .logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+.logo-section h1 {
+  color: #007bff;
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+/* ===================== Forms ===================== */
+.form-section { margin-bottom: 40px; }
+.form-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+form { display: flex; flex-direction: column; }
+h2 { text-align: center; margin-bottom: 20px; color: #333; }
+.form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+label { margin-bottom: 5px; font-size: 14px; color: #333; }
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="file"] {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* ===================== Submit Button ===================== */
+button[type="submit"] {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+button[type="submit"]:hover { background: #0056b3; }
+
+/* ===================== Terms & Toggle ===================== */
+.terms { font-size: 12px; margin: 10px 0; color: #555; }
+.toggle-link { font-size: 13px; text-align: center; margin-top: 10px; color: #555; }
+.toggle-link span { color: #007bff; cursor: pointer; }
+#signupFormContainer { display: none; }
+
+/* ===================== Logo Upload Input ===================== */
+.logo-upload input[type="file"] {
+  border: 2px dashed #007bff;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  color: #555;
+  font-size: 14px;
+}
+
+/* ===================== Write-up Section ===================== */
+.writeup-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+.writeup-section h2 {
+  font-size: 24px;
+  color: #007bff;
+  margin-bottom: 15px;
+}
+.writeup-section p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+.writeup-section ul {
+  list-style: disc inside;
+  color: #555;
+  font-size: 14px;
+}
+.writeup-section ul li { margin-bottom: 8px; }
+
+/* ===================== Footer ===================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #555;
+  background: #f4f6f8;
+  border-top: 1px solid #ddd;
+  border-radius: 15px 15px 0 0;
+}
+footer a { color: #007bff; text-decoration: none; }
+
+/* ===================== Side Menu ===================== */
+.side-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #007bff;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 70px;
+  color: #fff;
+  border-radius: 0 15px 15px 0;
+}
+.side-menu ul { list-style: none; padding-left: 25px; }
+.side-menu ul li { margin: 25px 0; }
+.side-menu ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.side-menu ul li a:hover { color: #ffc107; }
+.side-menu .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+/* ===================== Stats Section ===================== */
+.stats-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+.stats-card {
+  flex: 1;
+  min-width: 200px;
+  background: linear-gradient(135deg, #ffffff, #f7f9fc);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.stats-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+}
+.stats-card h3 { color: #007bff; margin-bottom: 12px; font-size: 18px; }
+.stats-card p { font-size: 20px; font-weight: bold; color: #333; }
+
+/* ===================== Quick Actions ===================== */
+.quick-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.quick-actions button {
+  flex: 0 1 180px;
+  padding: 14px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.quick-actions button:hover {
+  background: linear-gradient(135deg, #0056b3, #00aaff);
+  transform: translateY(-3px);
+}
+
+/* ===================== Service & Updates Section ===================== */
+.service-section, .updates-section {
+  max-width: 700px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+  margin: 20px auto;
+  transition: transform 0.3s;
+}
+.service-section:hover, .updates-section:hover { transform: translateY(-5px); }
+.service-section h2, .updates-section h2 {
+  color: #007bff;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+.service-section p, .updates-section p {
+  color: #555;
+  margin-bottom: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.service-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.service-section form input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+.service-section form button {
+  padding: 14px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.service-section form button:hover {
+  background: linear-gradient(135deg, #0056b3, #00aaff);
+  transform: translateY(-3px);
+}
+
+/* ===================== Subscribe Section ===================== */
+.updates-section .subscribe {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.updates-section .subscribe input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  min-width: 220px;
+}
+.updates-section .subscribe button {
+  padding: 12px 18px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.updates-section .subscribe button:hover {
+  background: linear-gradient(135deg, #0056b3, #00aaff);
+  transform: translateY(-3px);
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+  .stats-section { flex-direction: column; align-items: center; }
+  .quick-actions { flex-direction: column; }
+}
+/* Stats Section */
+.stats-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.stats-card {
+  flex: 1;
+  min-width: 180px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.stats-card h3 { color: #007bff; margin-bottom: 10px; font-size: 18px; }
+.stats-card p { font-size: 20px; font-weight: bold; color: #333; }
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.quick-actions button {
+  flex: 0 1 180px;
+  padding: 12px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.quick-actions button:hover { background: #0056b3; }
+
+/* Service Section */
+.service-section, .updates-section {
+  max-width: 700px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.service-section h2, .updates-section h2 { color: #007bff; margin-bottom: 15px; }
+.service-section p { font-size: 14px; color: #555; margin-bottom: 10px; line-height: 1.5; }
+.service-form { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.service-form input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+.service-form button { padding: 10px 20px; border-radius: 8px; border: none; background: #007bff; color: #fff; cursor: pointer; transition: 0.3s; }
+.service-form button:hover { background: #0056b3; }
+
+/* Updates Section */
+.updates-section ul { list-style: disc inside; font-size: 14px; color: #555; }
+.updates-section ul li { margin-bottom: 8px; }
+/* Orders Section */
+.orders-section {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+.orders-section h2 { color: #007bff; margin-bottom: 20px; }
+
+/* Orders Table */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.orders-table th, .orders-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+.orders-table th { background: #f4f6f8; color: #007bff; }
+.orders-table tr:hover { background: #f1f5f9; }
+
+/* Status colors */
+.status-pending { color: #ffc107; font-weight: bold; }
+.status-processing { color: #17a2b8; font-weight: bold; }
+.status-completed { color: #28a745; font-weight: bold; }
+.status-cancelled { color: #dc3545; font-weight: bold; }
+/* Add Funds Section */
+.add-funds-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+.add-funds-section h2 { color: #007bff; margin-bottom: 15px; }
+.add-funds-section p { margin-bottom: 20px; color: #555; font-size: 14px; }
+
+.add-funds-section .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+.add-funds-section label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #333;
+}
+.add-funds-section input[type="number"],
+.add-funds-section select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.add-funds-section button[type="submit"] {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.add-funds-section button[type="submit"]:hover {
+  background: #0056b3;
+}
+
+.funds-info {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+}
+.funds-info strong { color: #333; }
+/* New Order Section */
+.new-order-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.new-order-section h2 {
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.new-order-section .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.new-order-section label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #333;
+}
+
+.new-order-section input,
+.new-order-section select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.new-order-section button[type="submit"] {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.new-order-section button[type="submit"]:hover {
+  background: #0056b3;
+}
+
+.funds-info {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+}
+.funds-info strong { color: #333; }
+/* Orders Table */
+.orders-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+.orders-section h2 {
+  color: #007bff;
+  margin-bottom: 15px;
+}
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.orders-table th, .orders-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  text-align: left;
+}
+.orders-table th {
+  background: #f4f6f8;
+  color: #007bff;
+}
+.orders-table td {
+  color: #555;
+}
+/* Support Section */
+.support-section {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.support-section h2 {
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.support-section p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.support-section .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.support-section label {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.support-section input,
+.support-section textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.support-section button[type="submit"] {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.support-section button[type="submit"]:hover {
+  background: #0056b3;
+}

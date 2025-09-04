@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialInfluencer - New Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <span id="menuBtn">&#9776;</span>
+  <h1>Place New Order</h1>
+</header>
+
+<!-- Side Menu -->
+<div id="sideMenu" class="side-menu">
+  <span class="close-btn" id="closeMenu">&times;</span>
+  <ul>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="add-funds.html">Add Funds</a></li>
+    <li><a href="orders.html">Orders</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="new-order.html">New Order</a></li>
+    <li><a href="#">Subscriptions</a></li>
+    <li><a href="#">Affiliates</a></li>
+    <li><a href="#">Support</a></li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <!-- New Order Section -->
+  <div class="new-order-section">
+    <h2>Place a New Order</h2>
+
+    <form id="newOrderForm">
+      <div class="form-group">
+        <label for="service">Select Service</label>
+        <select id="service" name="service" required>
+          <option value="">Choose a service</option>
+          <option value="instagram-likes" data-price="0.003">Instagram Likes - NGN 3 per 1000</option>
+          <option value="instagram-views" data-price="0.004">Instagram Views - NGN 4 per 1000</option>
+          <option value="tiktok-likes" data-price="0.0025">TikTok Likes - NGN 2.5 per 1000</option>
+          <option value="youtube-views" data-price="0.005">YouTube Views - NGN 5 per 1000</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="link">Post / Profile Link</label>
+        <input type="text" id="link" name="link" placeholder="Enter link" required>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" placeholder="Enter quantity" required min="100" max="100000">
+      </div>
+
+      <div class="form-group">
+        <label>Total Charge (NGN)</label>
+        <input type="text" id="charge" readonly placeholder="0.00">
+      </div>
+
+      <button type="submit">Place Order</button>
+    </form>
+
+    <div class="funds-info">
+      <p>Note: Minimum order is 100 units. Maximum depends on the service. Prices are calculated automatically.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 SocialInfluencer. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // ---------------------------
+  // Order Form Logic
+  // ---------------------------
+  const newOrderForm = document.getElementById('newOrderForm');
+  const serviceSelect = document.getElementById('service');
+  const quantityInput = document.getElementById('quantity');
+  const chargeInput = document.getElementById('charge');
+
+  function calculateCharge() {
+    const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+    const pricePerUnit = parseFloat(selectedOption.getAttribute('data-price') || 0);
+    const quantity = parseInt(quantityInput.value) || 0;
+    const total = pricePerUnit * quantity;
+    chargeInput.value = total.toFixed(2);
+  }
+
+  if(serviceSelect) serviceSelect.addEventListener('change', calculateCharge);
+  if(quantityInput) quantityInput.addEventListener('input', calculateCharge);
+
+  if(newOrderForm){
+    newOrderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const service = serviceSelect.value;
+      const link = document.getElementById('link').value.trim();
+      const quantity = quantityInput.value;
+      const charge = chargeInput.value;
+
+      if(!service || !link || !quantity){
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      alert(`Order placed: ${quantity} units of ${service}.\nTotal Charge: NGN ${charge}`);
+      newOrderForm.reset();
+      chargeInput.value = "0.00";
+    });
+  }
+</script>
+</body>
+</html>

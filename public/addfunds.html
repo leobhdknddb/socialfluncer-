@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialInfluencer - Add Funds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <span id="menuBtn">&#9776;</span>
+  <h1>Add Funds</h1>
+</header>
+
+<!-- Side Menu -->
+<div id="sideMenu" class="side-menu">
+  <span class="close-btn" id="closeMenu">&times;</span>
+  <ul>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="add-funds.html">Add Funds</a></li>
+    <li><a href="orders.html">Orders</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="new-order.html">New Order</a></li>
+    <li><a href="#">Subscriptions</a></li>
+    <li><a href="#">Affiliates</a></li>
+    <li><a href="#">Support</a></li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <!-- Add Funds Section -->
+  <div class="add-funds-section">
+    <h2>Add Funds to Your Account</h2>
+    <p>Use any of the methods below to add funds and start placing orders instantly.</p>
+
+    <form id="addFundsForm">
+      <div class="form-group">
+        <label for="amount">Amount (NGN)</label>
+        <input type="number" id="amount" name="amount" placeholder="Enter amount" required min="50">
+      </div>
+
+      <div class="form-group">
+        <label for="method">Payment Method</label>
+        <select id="method" name="method" required>
+          <option value="">Select Payment Method</option>
+          <option value="paystack">Paystack</option>
+          <option value="flutterwave">Flutterwave</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+      </div>
+
+      <button type="submit">Add Funds</button>
+    </form>
+
+    <div class="funds-info">
+      <p>Note: Minimum deposit is NGN 50. Transactions are secure and instant for Paystack and Flutterwave.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 SocialInfluencer. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Add Funds form submit
+  const addFundsForm = document.getElementById('addFundsForm');
+  if(addFundsForm){
+    addFundsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = addFundsForm.amount.value.trim();
+      const method = addFundsForm.method.value;
+
+      if(!amount || !method){
+        alert("Please enter a valid amount and select a payment method.");
+        return;
+      }
+
+      alert(`NGN ${amount} will be added using ${method}. (Integration pending)`);
+      // Here you can integrate Paystack, Flutterwave, or bank transfer logic
+      addFundsForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
